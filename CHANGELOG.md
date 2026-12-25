@@ -3,6 +3,913 @@
 What has changed in Synphonos, newest version first. Each entry says what changed for
 someone using the program, and ends with the date it was made.
 
+## 1.2.0 (2026-12-25)
+
+Everything built on top of 1.1.0 since 2026-10-12. Version 1.2 starts with
+the tempo work (2026-10-19).
+
+### In short
+
+- **Tempo that follows the song:** Detect now listens with a beat-tracking
+  model built into the program, and finds the tempo, the bars and where each
+  bar starts. A song can change tempo partway through, and Detect finds a
+  change that holds for eight bars or more. Nudge the grid by a millisecond,
+  or drag it on the waveform. The playhead now shows where the sound is
+  heard: it ran about 45 ms ahead.
+- **Sound and timecode first:** they now come before everything else on the
+  computer, so a busy or stuck window does not stop them. Each stem is read
+  by itself: one whose drive stops answering falls silent alone, and comes
+  back in its place.
+- **Rehearse a song in Program mode:** a metronome on the song's beats, a
+  pre-roll of one, two or four bars, and a loop drawn with Shift+drag across
+  the stems.
+- **Keys and pads:** any sequence can have a key that puts a mark in it as
+  the song plays, and the pads and buttons of a MIDI controller can do
+  whatever a key does.
+- **A cue list that keeps up:** it can keep the current cue in the middle,
+  with a snap or a glide. A line above it says which cue is current and
+  which is next, counting down while it plays, and a Release cue is marked
+  where its sequence goes off.
+- **An Export window laid out like the console:** tiles for the page,
+  sequence, macro and timecode, then the song's page as the console has it,
+  with each sequence on its executor. Drag a sequence to move it, and one
+  line says what the export will do. The timecode now listens to whichever
+  slot is selected on the console. On grandMA2, Flash and Go- sequences now
+  fire; on grandMA3, a Release cue now turns its sequence off.
+- **More ways in and out:** many more audio files open, among them Opus,
+  Apple Lossless, WMA, Dolby Digital and the sound of MP4, MOV, MKV and WebM
+  videos. A MIDI file's notes and markers can become marks. *Cue sheet…*
+  writes the marks out for Excel, Reaper, Audacity or Resolve, and *Export
+  show…* puts a show and all its audio in one folder to zip and send.
+- **Claude can help, if you let it:** *Let Claude in…* in Settings, General
+  lets Claude, Anthropic's AI assistant, read the open show and, only if you
+  tick it, change marks, sequences and tempo, or play. It is off until you
+  switch it on, and can stay on between starts if you tick that, and every
+  change it makes is one Ctrl+Z. What it reads
+  goes to Anthropic, as with anything you show Claude; Synphonos itself
+  still connects to nothing.
+- **Harder to lose work:** the show keeps its ten newest backups, restored
+  from the Files window. A stem taken out by mistake comes back with Ctrl+Z,
+  which now works in Show mode too, and removing a song asks first.
+- **Its own folders:** the settings move to `%APPDATA%\Synphonos` on 1.2's
+  first start, and 1.1 still finds them there. New shows go in
+  `Documents\Synphonos\Shows`, each in a folder of its own, with its stems
+  copied in beside it if you like.
+- **And:** duplicate a song, move a sequence up or down, an activity log and
+  *Save report…* for when something goes wrong, far less work for the
+  computer at rest, and .m4a songs that are no longer 23 to 48 ms late.
+
+### Added
+
+- **Claude can work with the open show.** *Let Claude in…* in Settings,
+  General lets Claude, Anthropic's AI assistant (or another one that uses the
+  same way in), read the open show and help with it: list and add marks at
+  bars, times or timecodes, number and name cues, set fades and holds, add
+  sequences, listen for the tempo and set it, look at how loud a stem is, and
+  say what an export would write. It is off until you switch it on, and
+  off again each time Synphonos starts unless you tick *Keep on when
+  Synphonos starts* (in the card, or in Settings, General; it counts for your
+  Windows account on this computer, and nowhere else): then it
+  is let in again at each start with the same ticks, once the terms are
+  accepted, and the status line says so; *Switch off* unticks it. A card
+  first says what it can and cannot do, and reading is all it may do
+  until you tick *Change marks, sequences and tempo* or *Play, pause and move
+  the playhead*. While it is on, a bar at the bottom says who is connected,
+  what they may do and what they did last, with *Switch off*. Everything it
+  changes in one go is one Ctrl+Z, the show goes into Backups before its
+  first change (and that backup stays for as long as the program runs,
+  however many newer ones there are), and it can undo only its own last
+  change. What you stop in Claude before Synphonos has begun it is not done
+  afterwards. It can never
+  export, open, save as or delete a show or a song, write a cue's console
+  command, move stems or change your settings, and it can change and play
+  nothing while the show is locked or in Show mode.
+  Settings shows the line that connects Claude Code and the lines for Claude
+  Desktop. Synphonos itself still connects to nothing: only programs of your
+  own Windows account on the same computer can come in, and not a page in a
+  browser. (2026-12-22, 2026-12-23)
+- **Many more types of audio file open.** Opus, Apple Lossless, CAF, MP2,
+  Wave64 (.w64) and WAVs over 4 GB now load, play and feed Detect. So do WMA,
+  Dolby Digital (.ac3, .eac3) and an MP3 inside a WAV, with the decoders that
+  come with Windows (its N editions have them only as an optional feature),
+  and the sound of an MP4, MOV, MKV, WebM or WMV video. Every one of them
+  starts and jumps to the exact sample, checked against the WAV each was made
+  from. If Windows' own decoder stops answering, which it can on a busy
+  computer, mostly with a WMA or WMV, Synphonos opens the file again where it
+  was, in about two of the four seconds of sound it keeps ready. (2026-12-22,
+  2026-12-24)
+- **A file that cannot be played says what it is and what to do.** WavPack,
+  Monkey's Audio, True Audio, AVI and the others are named, with what to
+  convert them to. (2026-12-22)
+- **A MIDI file can become marks.** *Import MIDI…* (*MIDI…* in the wide
+  window, and in the *…* menu of the small one) reads a .mid file's notes
+  and markers. Each track goes into a sequence of the same name, another one
+  you pick, a new one, or nowhere, and a drum track can be split so that
+  each note gets a sequence of its own. The window says how many marks it
+  will make, what it leaves out and why, and shows where they fall, before
+  anything is made. Markers become cues with their names. The file can start
+  anywhere in the song, or before it; a mark can be held for as long as its
+  note; and a song with no tempo can take the file's. Importing the same
+  file again adds only what is not there yet, and one undo takes the whole
+  import back. In Program mode a .mid file can also be dropped on the
+  window. (2026-12-22)
+- **A song can change tempo.** Set BPM has a Sections row: *+ Change at
+  playhead* starts a new tempo section at the beat nearest the playhead, at
+  the tempo it is in now. With two or more sections they are listed (number,
+  where it starts as a bar and a time, tempo, beats to a bar, and a × to take
+  a change out) and a click on a row selects it. Tempo, Tap, ×2, ÷2, the
+  first beat (*Starts at*, for a change), the nudge buttons and Bar all act
+  on the selected section, and a change of tempo keeps the beat nearest the
+  playhead where it is, as before. Every section starts at beat 1 of a bar,
+  and the bar numbers count on across it; the bar before it may be short and
+  keeps its number, and the last beat before a change is a little longer or
+  shorter than the others. The stems show each section's tempo after its
+  bar number (*126 BPM*, with *3 beats* when the bar changed), the tempo
+  button shows the tempo at the playhead, Snap: Beats lands on the beats of
+  whichever section it is in, and Apply is one step in Undo. Clear tempo
+  takes the changes with it. A show with a tempo change is saved so that
+  Synphonos 1.1 will open it but never save over it. (2026-10-19)
+- **Detect finds tempo changes.** When the beats it hears step to another
+  tempo by a BPM or more and hold it for eight bars, Detect fills the list
+  with a section for each (*3 sections found: 120 → 126 → 120*), each change
+  on a bar line where the downbeats are clear (otherwise on the beat nearest
+  the one before's bar line), each tempo a whole number where one fits, and
+  the beats to a bar of each stretch where the downbeats say. It replaces
+  every section in the window, including ones you added by hand; Cancel
+  throws the answer away. (2026-10-19)
+- **BPM paste can follow the song's tempo changes.** In a song with tempo
+  changes the BPM paste window has a *Follow the song's tempo changes* tick,
+  on at first, which greys the tempo: the copies land on the song's beats
+  wherever its tempo has taken them (every ½ beat stays on the beats you see
+  across a change). Without the tick, or in a song with one tempo, the copies
+  are one typed tempo apart, as before. The tempo opens on the song's tempo at
+  the playhead. (2026-10-19)
+- **Nudge the grid by a millisecond.** Set BPM has a Nudge row: -10, -1, +1
+  and +10 move the whole grid (the selected section, in a song with tempo
+  changes; hold Ctrl to move the sections after it too), first beat
+  included, by that many milliseconds, and the row says where the first beat
+  is to a thousandth of a second. The first beat is no longer held to whole frames; typing it as
+  M:SS:FF still works, and a first beat between two frames is kept until you
+  type a new one. Nudged earlier than the start of the song, the first beat
+  goes on by whole bars, so every bar line stays where you put it.
+  (2026-10-19)
+- **Drag the grid on the waveform.** With Set BPM open, drag a beat line in
+  the stems or in the sequences and its whole section moves with it, so that
+  beat follows the pointer (hold Ctrl to move the sections after it too).
+  Hold Shift to change the tempo instead: the beat nearest the playhead
+  stays where it is (if the playhead is not in that section, its first beat
+  does) and the beat you hold follows the pointer. A move that
+  would squeeze a section out is not made: the drag keeps the last place that
+  was allowed. The grid on screen shows the change as you drag, Apply keeps it
+  and Cancel throws it away. A drag that starts on a mark's diamond or flag
+  still moves the mark, and with Set BPM closed the grid cannot be moved, so
+  it is never shifted by accident while you are marking. While it can be
+  dragged the lines are drawn stronger, so they can be seen over a loud
+  waveform. (2026-10-19, 2026-12-22)
+- **Set tempo and Clear tempo can be undone.** Applying a tempo in Set BPM is
+  one step in Undo, however many nudges, drags and typed changes led to it,
+  and BPM paste's tempo goes back with its marks. (2026-10-19)
+- **Export show: send a show with its audio.** *Export show…*, beside
+  *Save as…* on the show line and in the Files window, asks for a folder and
+  makes a folder there named after the show, holding a copy of the show and
+  an *Audio* folder with every stem of every song. Zip that folder and send
+  it: unpacked anywhere, on any computer, the show opens with every stem
+  found. A file played by several songs is copied once, two files of the
+  same name both go (the second as *name (2)*), and a stem whose file is
+  missing is not copied (the status line says how many). When the show plays
+  the sound of a video, it names the video and asks first, since the whole
+  of it would go along, picture and all. The show you have open
+  is not changed and stays where it is. The copying runs while you carry on
+  working; the Files window shows how far it has got, with Stop (which
+  takes effect at once, also inside a large file), and Open folder when it
+  is done. Only sound and video files go along, whatever a show from someone
+  else names as its stems: anything else, and a link that leads to another
+  file, stays out, and the line at the end names it. The show in the folder
+  says nothing of where your files were on this computer, also after you
+  open it there to check it. (2026-10-22,
+  2026-12-22, 2026-12-24)
+- **Undo brings back a stem removed by mistake.** Taking a stem out of a
+  song (its ×, a loaded one or one marked *not found*) is a step in Undo,
+  and so are Add…, Load… and dropping files onto the window. Ctrl+Z puts the
+  stems back as they were, each with the level, mute and channels it had,
+  and Ctrl+Shift+Z or Ctrl+Y takes it out again. Like every Undo, it reaches
+  back as far as the last time you loaded another song or changed the set
+  list. While a song plays, an Undo that reaches a change to the stems says
+  *Pause first*, as taking one out does, and Undo waits until stems that are
+  still loading are in. (2026-10-22, 2026-12-24)
+- **Ctrl+Z works in Show mode too.** Undo and Redo were only on the keys in
+  programmer mode; they now work in Show mode as well, for stems and for
+  Show marks (adding, renaming, moving and deleting them). A key you have
+  set to one of these combinations in the keys list still does what you set
+  it to. (2026-10-22)
+
+- **Move a sequence up or down.** Hold a sequence by its name in the
+  sequences under the stems and drag it up or down: a gold line shows where
+  it will land, and it lands when you let go. In the Sequences tab, select a
+  sequence and use the two triangles beside *+ Add sequence*. A sequence
+  keeps its marks, its height and everything set on it, the show is saved
+  with the new order, and a move is a step in Undo. A move changes only the
+  order in the window: nothing moves on the console, because each sequence
+  has its executor whatever order the window shows them in. The hint over the
+  sequences says how. (2026-10-30, 2026-12-22)
+- **Duplicate a song.** *Duplicate*, between *Add song* and *An hour each*
+  in the set list, puts a copy of the loaded song straight below it, named
+  "&lt;name&gt; (copy)": its stems with their levels, mute and channels (stems
+  not found too, to be looked for again), its marks in every sequence and
+  its Show marks with their names, cues, holds, times and keys, its tempo
+  and tempo changes, and its start. What the consoles hold for the song is
+  not copied, so the copy exports as a new song with numbers of its own.
+  You stay on the song you were on. The copy starts at the same timecode as
+  the original, and two songs on one timecode fire each other's cues on a
+  console, so the status line says so and suggests a start of its own or
+  *An hour each*. Greyed, saying why, while the show is locked, while
+  stems are still loading, and when it already holds 200 songs.
+  (2026-12-17)
+- **Backups of the show.** The show already saves itself a second after
+  every change; now, before a save writes over the file, the file as it was
+  is kept in a *Backups* folder beside the show (`<show> <date> <time>.synshow`),
+  at most once a minute and only when the show itself changed: changing
+  song alone does not count. The ten newest of each show are kept and older
+  ones removed; nothing else in that folder is touched. The Files window
+  has a *Backups* line: pick one by its date and time, and *Restore…* asks,
+  keeps the show as it is now as a backup of its own (so a Restore can be
+  undone the same way), puts the chosen one back and opens it. Not while the
+  show is locked, and never over a show saved by a newer Synphonos, which
+  is never backed up either. If a backup cannot be made (a full disk, a
+  folder that cannot be written), the status line says so once and the show
+  is still saved. *Export show* leaves the backups out. Backups that came
+  with someone else's show, dated years ahead, are listed last and never
+  push your own out, and neither do those made before you flew west and put
+  the clock back. (2026-12-17, 2026-12-24)
+- **Sequence keys.** Any sequence can have a key. In Program mode, pressing
+  it puts a mark in that sequence where the song is heard, as M does for the
+  selected sequence, but without selecting anything, so you can tap a kick
+  on one key and a snare on another along with the song and the rows stay
+  still. The mark lands on a frame and takes the sequence's hold and, in a
+  Goto sequence, the next cue number, as M's does; each is one step in Undo,
+  and none is made while the show is locked. Set a key in the sequence's
+  right-click menu (a *Key* row at the top) or in Settings, Keys, under the
+  new *Sequences* heading, which lists every sequence of the show with its
+  colour, name and key. The key shows after the sequence's name in its row
+  (*snare  1*). A key does one thing: given to a sequence, it is taken from
+  the action, mark or other sequence that had it, and the status line says
+  which. Ticked to work from other programs, a sequence's key is taken from
+  them only while Synphonos is in Program mode. Holding the key adds one
+  mark. Sequence keys are kept in the show, with the sequence: moving a
+  sequence keeps its key and deleting it frees it. Undo leaves keys as they
+  are, as it always has for marks' keys: it puts a sequence back, but not
+  which key it had, and a deleted sequence brought back by Undo has its own
+  key again. In Show mode they do nothing. A show saved by Synphonos 1.1
+  loses its sequences' keys. (2026-12-17, 2026-12-18)
+- **A metronome.** In Program mode, a small metronome after the tempo button
+  clicks on every beat of the song's tempo while it plays, higher on the
+  first beat of each bar. It follows tempo changes and the beats to a bar,
+  and the speed: at 50 % it clicks half as often, at the same pitch. Click
+  it to turn it on or off, or give *Metronome on/off* a key in Settings,
+  Keys (it has none until you do). It is gold while on, and greyed, saying
+  *Set a tempo first*, in a song with no tempo, which turns it off. While
+  Set BPM is open it follows the grid being set, so the grid can be lined up
+  by ear, and Cancel puts the song's own back. It clicks through a pre-roll,
+  as a count-in, and while looping only the beats inside the loop. Settings,
+  Output has a Metronome row under Track: *Mix*, at first, puts the click
+  with the stems on the Track row's channels; or give it channels of its
+  own, as for a stem, but never LTC's (turning LTC on, or moving it, onto
+  them puts the metronome back with the stems, and says so). Its level
+  starts at -12 dB, from -40 to 0 dB, and the window's Vol turns it down
+  with the stems. Show mode never clicks: leaving Program mode turns it off,
+  and it is off whenever Synphonos opens. At Small it is in the … menu.
+  (2026-12-17)
+- **Pre-roll.** In Program mode, the row under the stems has *Pre-roll*
+  after the tempo button: *Off*, *1 bar*, *2 bars* or *4 bars*. With it on,
+  Play (the button or a key) from a pause or a stop starts that many bars
+  before the playhead, counted in the song's tempo where the playhead is
+  (with no tempo set, a bar counts as two seconds), and never before the
+  song's start. The play start stays where the playhead was, so *Back to
+  play start*, and a pause with *returns to play start* ticked, go back to
+  the spot you were checking, not to where the pre-roll began. The console
+  sees a jump to the pre-roll's start, as for any jump. A jump, Go to or a
+  mark while playing has no pre-roll, and Show mode never has one. The new
+  key *Pre-roll on/off* (no key until you give it one) switches between Off
+  and the last length chosen, and the length is kept in the settings. At
+  Small it is in the … menu. (2026-12-17)
+- **Loop a part of the song.** In Program mode, Shift+drag across the stems
+  to draw a loop: two gold lines through the stems and the sequences, with
+  the waveform outside them dimmed, and a faint band in the zoom bar. Its
+  ends land on frames, or on beats with Snap on Beats. Playing from inside
+  the loop, reaching its end goes back to its start; playing from outside
+  it plays on through. Drawing the loop or turning it on round the music
+  that is playing catches it; behind the music, it lets it play on. Dragging
+  the start line past the music while it goes round keeps it going round,
+  from the new start. Each turn is a jump, with the short gap any
+  jump has, and the console gets a clean relocate every pass. With the
+  pre-roll on, Play starts before the playhead as set, and each turn goes
+  back to the loop's start. A loop that reaches the end of the song turns
+  a frame before it. *Loop*, after Pre-roll, is lit while looping: click it,
+  or press **L** (*Loop on/off*), to turn looping off and on; off, the lines
+  go quiet, nothing is dimmed, and the loop stays for next time. Drag
+  either line to move that end; Shift+click in the stems clears the loop.
+  Each song keeps its own loop until Synphonos closes; it is not saved in
+  the show. Not while Set BPM is open, where Shift+drag changes the tempo.
+  In Track view, Shift on a flag still adds it to the selection. Leaving
+  Program mode turns looping off, and in Show mode L does nothing, so it is
+  free for a Show mark. A Show mark given L before 1.2 keeps it, as does a
+  sequence keyed L in a show from another computer: in that song Loop has
+  no key until you give it one in Settings, Keys. Pre-roll
+  and Loop's rows there say they work in Program mode only. (2026-12-17)
+- **MIDI in: pads and buttons on a controller work as keys.** Settings,
+  Keys has a *MIDI in* choice at the top: a MIDI port, or *No port*, as it
+  starts. With a port chosen, every key button also learns MIDI: click it
+  (it says *Key or pad*), then hit a pad or press a button on the
+  controller, and it reads `Note 36/10` or `CC 20/1` (the note or
+  controller number, then the channel). A pad then does what that key does:
+  an action, a Show mark, or in Program mode a sequence, so marks can be
+  tapped into sequences from drum pads along with the song. It works
+  whatever has the focus, another program included, so it has no tick for
+  that. A note fires each time it is hit; a controller fires as it goes past
+  halfway, and again only after it has come back down, so a held button or
+  a fader pushed up fires once. Note Off, clock, timecode and the rest are
+  ignored, so the port MTC goes out on can be chosen too. A mark made from a
+  pad lands where the song was heard when the pad was hit, however busy the
+  window was: hit while a file dialog or a question is open, it is still
+  made there once the dialog closes. Anything else a pad does (Play/Pause,
+  a jump, the next song) is left out when Synphonos gets to it more than a
+  quarter of a second late, so pads hit behind a dialog do not all go off
+  at once, and the status line says so. A pad given to one thing is taken
+  from whatever had it, as a key is, and the status line says which; hit
+  again straight after it was learnt, it counts as the same hit. The port is
+  kept in the settings and opened whenever Synphonos starts; the list of
+  ports is read again each time it opens; one that is not there or will not
+  open shows as *(not open)*, and the status line says why. Pads for
+  actions are kept with the keys in the settings; a sequence's or a Show
+  mark's in the show. 1.1.0 leaves a pad it cannot read alone, and a show
+  saved by 1.1.0 loses its sequences' pads, as it loses their keys.
+  (2026-12-18)
+- **A cue sheet, for other programs.** *Cue sheet…*, beside *Export…* in
+  Program mode (at Small, in the … menu), writes the marks out as a file.
+  *Format*: *Spreadsheet*, a .csv for Excel, Google Sheets or Numbers (song,
+  sequence, function, cue, name, timecode, seconds, hold and the cue's
+  times, to print or hand on); *Reaper*, Reaper's marker file, written
+  exactly as Reaper writes it, with a region for each song and a marker for
+  each mark, for Reaper's Region/Marker Manager and the desks that import
+  it; *Audacity*, its labels, a held mark as a stretch of the song; and
+  *Resolve*, timeline markers for a video team cutting to the same song.
+  *Songs*: this song, or every song in set-list order (Spreadsheet and
+  Reaper). *Times*: the song's timecode or from the song's start (Reaper and
+  Resolve). Each sequence has a tick, all on at first, and the window says
+  what the file will hold (*10 cues from 2 songs*, naming a song with no
+  marks in the ticked sequences) before *Save…* asks where, offering a name
+  made from the show and the song. *Copy* puts the spreadsheet's rows on the
+  clipboard, to paste into a sheet. Every time is the start of the frame the
+  mark fires in, as the console gets it. A text that begins like a formula
+  (`=`, `+`, `-`, `@`) is written with an apostrophe in front, so the
+  spreadsheet shows it rather than working it out. A choice a format does
+  not have is greyed, saying why, and what cannot be written is said by
+  name: songs that overlap in timecode, a song that runs past midnight
+  (Reaper and Resolve), more than 999 marks (Resolve). It edits nothing, so
+  it works while the show is locked. (2026-12-18)
+- **An activity log, and a report to send.** Synphonos now keeps
+  `activity.log` in the `Logs` folder beside its settings, with
+  `crash.log`: one line, with the time, for every message in the status
+  line, the audio device and MIDI
+  port it opens, the graphics adapter it draws with, and every show and song
+  it opens, backs up and exports. The show saves itself after every change;
+  the log notes that once a minute. It keeps about the last 512 KB.
+  About has *Save report…*: one text file with the diagnostics, the
+  activity log and the crash log, to read over and attach to an email.
+  Paths in the logs and the report have the account's own folders written
+  as `%USERPROFILE%` and `%APPDATA%`, so the account's name is not in them.
+  About lists the activity log under Files. (2026-12-17, in Logs 2026-12-18)
+- **Copy diagnostics says more.** It now gives the Windows version and
+  build (Windows 11 named as such) and the graphics adapter and driver,
+  and the build id. (2026-12-17)
+- **The program file says what it is.** In Explorer, Properties, Details,
+  `synphonos.exe` now shows its name (Synphonos), its version and the
+  licence's copyright line, as Task Manager and Windows' own dialogs do.
+  (2026-12-17)
+- **Stems can be copied into the show's folder.** When you add stems to a
+  show that sits in a folder of its own, a bar above the status line asks
+  *Copy these stems into the show's folder?* Copy puts them in an `Audio`
+  folder beside the show and plays them from there once they are copied, so
+  the folder holds the whole show; Leave plays them from where they are, as
+  before. Tick *Always* to stop the question: the choice is kept in Files,
+  under *New shows*, as *Adding stems* (Ask, Copy into the show's folder,
+  Leave where they are). The copying runs in the background with a count and
+  Stop; the stems play from where they were until it is done, and the files
+  you added them from are never touched. A stem already in `Audio` is not
+  copied twice, and Undo keeps to the copies. Set BPM, a loop and the zoom
+  stay as they are when the stems go over to their copies. While the show is
+  locked, Copy is greyed, and copies finished meanwhile are used once it is
+  unlocked. (2026-12-18)
+- **The shows 1.1 kept beside its settings can be moved into folders of
+  their own.** Synphonos 1.1 saved shows in its settings folder. When some
+  are still there, Files says so under *New shows* (*12 shows are still in
+  the old settings folder*), with *Move them…* and *Leave them*. *Move
+  them…* lists them, each with where it will go (a folder of its own in the
+  shows folder), ticked, or why it stays, greyed: a folder or a show of that
+  name is already there, another show in the list takes that name, it was
+  saved by a newer Synphonos, it names stems on another computer, work
+  recovered from it is beside it (the list says how to rename that so both
+  can move), or it cannot be read. Each show
+  is saved at its new place with its backups, read back and checked, and
+  only then taken out of the old folder; one that cannot be checked or
+  removed stays where it was. The open show carries on from its new place,
+  and Recent shows names the new places in the same order. A tick, *Also
+  copy their stems into each show's folder*, says how much it would copy,
+  and copies each show's stems into an `Audio` folder beside it one show
+  after another, with the count and Stop, as adding stems does; the stems
+  where they are now are left as they are. It starts ticked when *Adding
+  stems* is set to copy. Once the last show's stems are copied, the status
+  line sums it up: how many shows went over to their copies, and any show
+  that stayed or whose stems could not be copied. *Leave them* stops the offer for
+  good; the shows still open from Recent shows and *Load show…*. Moving is
+  greyed while the show is locked, an export runs or stems are being
+  copied. (2026-12-21)
+- **The cue list can keep the current cue in the middle.** Settings,
+  General, *Cue list*: *Keep in sight* scrolls only when the cue that fires
+  is out of sight, as before; *Middle, snap* keeps the current cue (the last
+  one at or before the playhead) on a faint band in the middle of the list,
+  jumping there as each cue fires; *Middle, smooth* glides there. The next
+  cue is always the row under it, and there is room above the first cue and
+  below the last so every cue can reach the middle. It follows while the
+  song plays and when the playhead is moved, not when a row is only
+  selected, nor while you type in a row. Scroll the list yourself and it
+  stops following until you next press Play or pick the choice again; the
+  band is only there while it holds the current cue, so it going says the
+  list has stopped following. (2026-12-23)
+- **Release cues can be seen.** A cue set to Release (right-click it, Mode)
+  has a short upright bar in its sequence where the sequence starts to go
+  off, once the cue's fades are done, and the same bar after its number in
+  the cue list. A sequence set to Release for all its cues shows it on
+  every one. (2026-12-23)
+- **Now and next above the cue list.** One line says which cue is current
+  and which comes next, each in its sequence's colour, and while the song
+  plays how long until the next fires (*in 3.2 s*, or *in 1:05* past a
+  minute). Not at the Small size, where there is no room. (2026-12-23)
+- **The version is in the bottom row,** beside the buttons at its right-hand
+  end. (2026-12-25)
+- **A notice that Synphonos is still being developed,** over the terms on the
+  first start and whenever the book opens them: some things may not work as
+  they should, run your show all the way through first, and where to write
+  when something goes wrong. A click copies the address. (2026-12-25)
+
+### Changed
+
+- **Follow: Smooth stays where you put it.** It kept the playhead in the
+  middle, and moving the view while the song played stopped it following
+  until the next Play. Now it goes on scrolling with the song from wherever
+  you move the view to, by Shift+scroll or the zoom bar: put the playhead a
+  quarter of the way across and it stays there, or look further ahead and
+  the view keeps that far ahead. It is kept over a pause. If you had moved
+  right off the playhead, the next Play, or a click that moves the playhead,
+  brings the view back to it. Choose *Smooth* again for the middle.
+  (2026-12-25)
+- **The terms have to be scrolled through before *I accept* can be pressed,**
+  with the wheel, the bar beside them or the arrow and Page Down keys. Your
+  place in them is kept when the window changes size. When the terms have
+  changed, what is new comes first in the same text.
+  (2026-12-25)
+- **The Export window is laid out anew.** The console switch is in the middle
+  of its top, with × beside it, and Escape closes it without stopping what is
+  playing. Under it, in one row: a gear with the song's Timecode Options
+  (grandMA2) or Settings (grandMA3), where the song starts on the console's
+  timecode, how long it runs, and where the files go. Below them, four tiles
+  like grandMA's own pools: Page, Sequence, Macro and Timecode, each with its
+  number and the name the console gets. Drag one up or down to change its
+  number (Escape puts it back), or click it to type one; right-click it for its name and the rest (ClearAll, *Delete the macro when
+  it has run*, *Store every cue again*, *Create page*). Then the song's page
+  as the console itself has it, ten faders at a time, or 5 to 30 of them
+  (*Faders at once* in Settings, General): grandMA2's faders
+  with their buttons and the button executors under them, grandMA3's knobs,
+  keys, faders and X-keys. Each sequence is on its executor in its own
+  colour, with its number, its cues or marks and what its button does. One
+  the macro will put there anew is dashed, and executors another song has are
+  striped with that song's name. *Colours…*, or a right-click between the
+  executors, has the console's colours.
+  Drag a sequence to another executor to move it there, in every song; dropped
+  on another sequence, the two change places, and the line beside *Export*
+  names everything that will move before you let go. Where it may go is lit
+  while you hold it: a cue list goes on a fader, the rest on buttons, and
+  nothing goes where another song's sequence is. A sequence with no marks in
+  this song is faint on its executor. Hold one over ◂ or ▸ to turn the page.
+  Dropped on *Not exported* it is left out, and dragged back it goes in again.
+  Ctrl+Z takes any of it back.
+  Right-click a sequence, or the ⋯ on it as the pointer passes, for its name,
+  its colour, what its button does, its number in the console's pool, its
+  executor (and *Only this song*, to give this song one of its own), and which
+  of its marks go.
+  One line beside *Export* says what the export comes to and what it puts
+  where, or why there cannot be one, and the tile or the sequence that stops
+  it is marked. If the page you type is one where another song already has
+  something on the same executor, it says which song and what. After an
+  export, the window says what to do at the console.
+  *Places* is gone: the lists of faders and buttons that sequences filled in
+  order. In a show that used them, every sequence keeps the executor it had in
+  every song, now as its own, and Ctrl+Z past that point puts them back where
+  they were. (2026-12-22, 2026-12-23)
+- **Far less work for the computer.** The window was drawn again at every
+  refresh of the screen, even with nothing on it changing: on a 240 Hz
+  screen that kept a whole processor core busy just by being open. It is now
+  drawn ten times a second at rest and about seventy while playing (at every
+  refresh on a 60 Hz screen), and at once for a key, a click, a pad or a
+  change in the song. A song with 300 marks and 8 stems open in Program mode
+  went from a whole core to about a fortieth of one at rest, and to about a
+  sixth while playing. The cue list and the sequences are also worked out
+  about four times as fast, which matters most in songs with many marks.
+  (2026-12-22)
+- **An exported timecode listens to the slot selected on the console.** The
+  slot is *Link Selected* (*&lt;Selected&gt;* on grandMA3) unless you choose
+  another behind the gear in Export; it was TC Slot 1, and
+  nothing fired when the console had its timecode on another slot. A song
+  set up before and left on TC Slot 1 moves to the new default too: choose
+  the slot again if you want that one whatever is selected. (2026-12-20,
+  2026-12-22)
+- **A name can only hold what grandMA2 takes.** The fields for show, song,
+  sequence and cue names, and the names in Export, do not take
+  `? ! & , ; $ | \ [ ] { } ^ ~` or emoji, typed or pasted, and the status line
+  says what was left out: grandMA2 refuses a whole name for one of them. The
+  name patterns in Export keep the brackets of their fill-ins. A cue's
+  Command and Info leave out the few a macro cannot carry. A name that came
+  from a file or an older show stays as it is here, and Export changes it for
+  the console: *R&B, live?* arrives as *R+B live*. The names in the Export
+  window are shown as the console will have them. (2026-12-20)
+- **The terms are version 1.2.** On its first start 1.2 shows the terms
+  once more, saying what is new: the privacy notice now lists everything
+  1.2 writes (the show's backups, the folder *Export show* makes, a saved
+  cue sheet, the activity log, a saved report and stems copied into a
+  show's folder), what a crash log now holds, and where the settings, the
+  logs and new shows are now kept, and what the settings hold when Claude is
+  kept on. A new section 9 is about letting an AI
+  assistant in: it is optional, it is somebody else's product, what it reads
+  goes to whoever makes it, and checking its work is yours to do. Synphonos
+  itself sends nothing anywhere, as before. (2026-12-17, the cue sheet and
+  the new folders 2026-12-18, the assistant 2026-12-22, 2026-12-25)
+- **The settings are kept in a folder called Synphonos.** On its first start
+  1.2 moves `settings.toml` from `%APPDATA%\tcgen\config` to
+  `%APPDATA%\Synphonos` and says so in the status line. It leaves a note in
+  the old folder, so Synphonos 1.1 still finds the same settings. The shows
+  you already have stay where they are and open as before, from Recent
+  shows or Load show. If the settings cannot be moved, 1.2 goes on using
+  them where they are and tries again next time. A settings folder you chose
+  yourself in Files stays where it is. (2026-12-18)
+- **New shows go in Documents\Synphonos\Shows, each in a folder of its
+  own.** New show… and Save as… start there, and a show saved straight into
+  that folder gets a folder of its own, named after it. Files has a *New
+  shows* part to open that folder, choose another, or go back to the
+  default. The default show, the one open before any show is saved, is
+  there too on a new computer; one an earlier version left beside its
+  settings is still used. (2026-12-18)
+- **The crash log is in a Logs folder.** `crash.log` is now kept in
+  `%APPDATA%\Synphonos\Logs`, beside the activity log, moved there once from
+  beside the settings, and moves with the settings if you move them in
+  Files. (2026-12-18)
+- **Export lists every cue command.** The Export window showed the first
+  twelve commands the ticked cues carry and counted the rest; it now lists
+  them all in the same box, which scrolls. (2026-12-17)
+- **Changing the tempo keeps the beat nearest the playhead where it is.**
+  Typing a tempo, dragging the number, tapping, x2 and ÷2 in Set BPM no
+  longer pivot on the first beat, so a grid you lined up in the middle of the
+  song stays lined up there. Before the first beat, or with the playhead at
+  the start, the first beat stays put as before. When the change would put
+  the first beat before the start of the song, it goes on by whole bars.
+  Bar 1 stays where the music starts: it goes on the new grid's beat nearest
+  where it was, so x2 and ÷2 leave it exactly where it was and a small change
+  moves it by less than half a beat. (2026-10-19)
+- **Set BPM draws the grid you are working on.** Once you change anything in
+  the window, the stems and sequences show the grid as it would be, not the
+  last one applied. Snap: Beats, BPM paste and the export still use the
+  applied one until you press Apply. (2026-10-19)
+- **Detect listens with a beat-tracking model.** It finds the tempo, how many
+  beats make a bar, and which beat is the first of a bar, so bar 1 now lands
+  on a downbeat where the music starts, instead of on whichever pulse was
+  strongest. Songs it could not read before, where the beat is slow or
+  sparse, now get a tempo (a slow, sparse song came out at 73). The tempo is read to a hundredth
+  of a BPM or better, and is a whole number when the song is set in one; the
+  first beat is lined up with the sound to a few milliseconds. It also fills
+  in Bar when the bars are clear (otherwise Bar is left as you had it). It
+  works through the song once, on a thread of its own that uses about a
+  quarter of the processor, so the window and the sound carry on; on a fast
+  computer a song takes a few seconds, on an older one longer; if it stops
+  without an answer the window says so. If the model cannot answer
+  (too few beats, or it fails), the older method runs instead and the window
+  says "older method" beside its answer. The model is part of the program,
+  nothing is downloaded, and nothing leaves the computer. (2026-10-19)
+
+- **What a cue command may do on grandMA3 is said in the window.** A grandMA3
+  timecode runs cue commands as the console's user *Guest*, who can play
+  things (*Go+ Macro 5*) but not store, label or delete. The tip on *Write
+  cue commands* says so when the export is for grandMA3, and so does the
+  manual. (2026-12-22)
+- **The manual is written for 1.2:** 183 pages, where 1.1's had 132, with
+  every picture of the program taken again from 1.2. New chapters cover
+  rehearsing a song (the metronome, pre-roll and looping a part), cue sheets
+  and letting Claude in; the Export chapters follow the new window, tile by
+  tile; and 72 more questions are answered from its text. It says of
+  each part of an export what has been tried on onPC and what has not.
+  The pictures of the bottom row and of the first start are of the program
+  in the download.
+  (2026-12-23, 2026-12-24, 2026-12-25)
+
+- **Big shows draw faster.** With thousands of marks and two dozen sequences,
+  a frame of the window takes about half the time it did, and a fifth of it
+  or less when you are zoomed in. The files of a song are gone through for
+  their waveforms two at a time, so they no longer all pull at the drive the
+  song is playing from. (2026-12-24)
+
+### Fixed
+
+- **Picking an audio interface puts the timecode where the manual says.**
+  Until you choose channels yourself, each device gets the layout that suits
+  it: the song on 1 and LTC on 2 on a stereo output, the song on 1 and 2 and
+  LTC on 3 where there are more. Before, the layout of the computer's own
+  output was kept from the first second on, so a new user who then picked an
+  interface had LTC on 2. Channels you have chosen stay as they are, and so
+  do those 1.1 saved. (2026-12-25)
+- **Nothing stops a song that is playing but you.** Dropping a file on the
+  window, *Add…*, *Load…*, taking a stem out, *Look again*, removing the song
+  itself, *Add song*, removing a song higher up the set list, and picking the
+  output device that is already in use all stopped the song. Now the last
+  three leave it playing (a song added waits below, not opened), and the
+  others say *Pause first*, before they ask you anything. (2026-12-24)
+- **A stem that is there but cannot be played is no longer called *not
+  found*.** Settings, Tracks says *cannot be played*, with the reason when
+  the pointer is over its name. (2026-12-24)
+- **If the graphics cannot be started, Synphonos says so** and why.
+  (2026-12-24)
+- **A computer that freezes or sleeps for a moment is not taken for a lost
+  audio device.** (2026-12-24)
+- **Muting a stem or moving its level while it plays no longer clicks.** It
+  gets there across one buffer, as the main volume does. (2026-12-24)
+- **A show named like one of Windows' devices gets a file of its own.** One
+  named *NUL* would have been saved nowhere at all. (2026-12-24)
+- **The show opened as Synphonos starts says what it brings.** Keys in it that
+  work from other apps are named in the status bar, as when a show is opened
+  by hand. (2026-12-24)
+- **Synphonos no longer loads a library that lies beside it.** Windows looks
+  in the program's own folder first, so a file that a web page had left in
+  Downloads under the right name would have run inside it; 1.0 and 1.1 do
+  this. Now only Windows' own folder counts. (2026-12-24)
+- **The sound and the timecode come before everything else on the
+  computer.** Windows was running the part of Synphonos that hands over the
+  sound like any other program, in 1.0 and 1.1 too, so a computer with too
+  much to do could break up the song, and MIDI timecode lost quarter frames
+  every time the processor was full: 30 breaks in four seconds in a test. The
+  sound and MTC now run in Windows' own class for audio, four seconds of
+  every stem are kept ready where it was two, and Windows is asked not to
+  slow Synphonos down while it is minimised. With the processor full the same
+  test has no gap in the sound and no break in the MTC. (2026-12-24)
+- **A stem that is late holds up nothing but itself.** When the drive of one
+  stem stopped answering (a USB stick pulled out, a network folder gone, a
+  disk going to sleep), every stem fell silent with it, and the timecode
+  stood still. Each stem is now read by itself: the others and the timecode
+  play on, that one is silent, the status bar names it, and when it is back
+  it comes in at the right place. If every stem's drive goes, the timecode
+  still runs to the song's end, and the song keeps its length. (2026-12-24)
+- **Opening another show no longer stops a song, or spoils the show it
+  opens.** Opened while a song played, a show took on the frame rate of the
+  one before it, and was saved that way with its start time lost; 1.0 and 1.1
+  do this. *Open…*, *New…*, the recent shows and *Restore…* now say *Pause
+  first*. (2026-12-24)
+- **Changes that could not be saved are not dropped by opening another
+  show.** With the drive of the open show gone or full, opening another lost
+  them without a word, in 1.0 and 1.1 too. Now it is refused until *Save as…*
+  has kept them. (2026-12-24)
+- **A power cut just after a save cannot leave an empty show.** The new file
+  is on the drive itself before it takes the old one's place. (2026-12-24)
+- **After a jump that fails, a stem is silent** instead of playing on from
+  where it was before the jump. (2026-12-24)
+- **The graphics can fail without stopping the show.** When the graphics
+  driver stopped (a reset, an update, or a computer so busy that one frame
+  took over a second), a message came up and pressing OK closed Synphonos,
+  mid-song. Now the window opens again by itself, where it was, and the
+  sound, LTC and MTC play on untouched, and pads and keys that work from
+  other apps still do. The status bar says it happened.
+  (2026-12-24)
+- **Plugging in headphones no longer stops the song.** When Windows changed
+  its default output while Synphonos played through *System default*, the
+  song stopped as if the device had gone. It plays on where it is, and the
+  status bar says how to move it. (2026-12-24)
+- **A damaged audio file is refused, whatever is wrong with it.** A file made
+  to do harm could close the program, or stop every song from loading until
+  the next start. Now that file is named and left out, and the rest play.
+  (2026-12-24)
+- **A stem shorter than its song is drawn where you hear it.** Its waveform
+  was stretched over the whole song, so a 30-second stem in a four-minute
+  song looked four minutes long, and nothing on it lined up with the sound;
+  1.0 and 1.1 did the same. Now it stops where the stem does, over the
+  stems, behind the sequences and in Set BPM. (2026-12-24)
+- **The manual has no pink in it on a phone.** In some PDF viewers, on phones
+  and in browsers, the foot of the picture that opens each part and chapter
+  was bright pink, and a part's title page was pink from the middle down; the
+  1.1 manual has the same fault. The fade there is now part of the picture, so
+  every viewer shows it the same. (2026-12-24)
+- **The names in Timecode Options and Timecode Settings stand level.** The
+  ones in a row were up to five pixels apart in height, as in 1.1.
+  (2026-12-24)
+- **Going to the very end of a song with a shorter stem no longer says
+  *cannot seek*.** A jump past where one stem ends now leaves that stem
+  silent, as playing past its end always did, where 1.0 and 1.1 stopped to
+  say the file could not seek. (2026-12-22)
+- **Reset keys is refused while the show is locked.** The 1.1 manual said
+  the lock froze it, but a click on it still put every action's keys back
+  to the defaults. Now the status bar says *Locked: keys cannot be reset
+  while the show is locked*, as it does for every other change to the
+  keys. (2026-12-23)
+- **A name in a show file cannot hide what is under it.** A show file someone
+  sends you could have line breaks, or marks that turn the writing round, in
+  the name of a song, a sequence or a mark, and so push a cue command out of
+  sight in the Export window. Names are now one line, read the way they are
+  written. (2026-12-22)
+- **A jump in an ADPCM WAV goes to the right place**, and the first moment
+  after a jump in some low-rate MP3s is right too. (2026-12-22)
+- **A float WAV with rubbish in it cannot upset the waveform or Detect.**
+  Samples that are not numbers at all were made silent for playback only;
+  now they are silent everywhere. Detect also listens to no more than the
+  first two hours of a stem, so a very long file cannot use up the
+  computer's memory. (2026-12-22)
+- **A Release cue now turns its sequence off on grandMA3 too.** The console
+  has no cue mode that does it: what 1.1 set there only drops tracked
+  values, and the sequence stayed on. The timecode now turns it off once the
+  cue's fade is done, over the Off time, as grandMA2 does by itself; if the
+  next cue comes before the fade is done, the sequence stays on. Export the
+  song again to put it right on the console. (2026-12-22)
+- **Saving in a folder from someone else cannot touch your other files.** A
+  folder or a USB stick could have had a link waiting under the name
+  Synphonos saves by, and a save, a restored backup, a cue sheet or an export
+  would have written over whatever it led to. Each is now written as a new
+  file and put in place whole. (2026-12-24)
+- **A show file cannot use up the computer's memory through its export
+  settings.** A few megabytes of page numbers would have grown to gigabytes
+  when the Export window opened. Every text in a show file has a limit now.
+  (2026-12-24)
+- **The Play row could slip under the status bar** in the wide window with
+  six sequences or more; the sequences now give way and scroll. (2026-12-22)
+- Undoing a BPM paste says *Undid BPM paste*, not *bpm paste*. (2026-12-22)
+- **Opening a show now also counts its sequences' keys** when it says that
+  keys in it work from other apps; it counted only its marks'. A show from a
+  newer version says it too. (2026-12-22)
+- **Copy diagnostics no longer gives your Windows account's name** in its
+  last message, such as the folder of an export; the rest of it already had
+  the folder's Windows name (*%USERPROFILE%*) instead. (2026-12-22)
+- **Flash and Go- sequences did nothing on grandMA2.** Their events reached
+  the console's timecode with no function, because it calls the two *Flash
+  Up* and *Go Back*. They fire now, and a Flash goes off at its release. A
+  song exported before needs exporting again. With this every function
+  (Goto, Go+, Go-, Top, Pause, Temp, Flash, Swop, Toggle, On, Off) has been
+  through grandMA2 onPC 3.9.63. (2026-12-20)
+- **Exporting to a page grandMA2 did not have left the song silent.** The
+  sequences were made but went on no executor, and the timecode arrived with
+  events that fired nothing. The macro now makes the page first. A page that
+  is already there keeps its name, its executors and whatever is running on
+  them. (2026-12-20)
+- **Export did not make a sequence again once a song had been exported.**
+  The macro left out every cue an earlier export had
+  stored and only put the sequence on its executor, so a sequence the
+  console no longer had (a new show, or one deleted) was never made. *Put it
+  on* its executor in a sequence's menu (*Create sequences* before, which the
+  Page tile's menu has for all of them) now stores every cue of the sequence
+  again, clearing the
+  programmer first whatever the ClearAll tick says, so cues the console
+  already holds are left as they are. On grandMA2 and grandMA3. Tried on
+  grandMA2 onPC 3.9.63 in a new show: every cue was made, and levels
+  already stored in three of them stayed as they were.
+  (2026-12-18, tried 2026-12-20, 2026-12-22)
+- **Detect put bar 1 a bar late (or the first beat a beat late) on a stem
+  that starts right on the beat.** A hit in the first five milliseconds of a
+  file was never seen, so a click or kick at 0 s counted as silence, and a
+  quiet first hit beside a much louder chorus later was passed over too. The
+  first hit now counts, and where the music starts is judged against the
+  loudest hit of its first eight beats, not of the whole song. (2026-10-19)
+- **Detect put the first beat about 2 ms early.** It counted each 5 ms step
+  of the sound from its start instead of its middle. Detect's first beat now
+  lands on the beat on average, to a few milliseconds. (2026-10-19)
+- **While a song plays, the playhead, the timecode shown and everything you
+  mark or go to by it are where the sound is heard.** They ran about 45 ms
+  ahead of what comes out of the speakers (the audio buffer and the output
+  device's own delay, measured through a virtual cable), while the timecode
+  sent to the console was already lined up with the sound. Now the drawn
+  playhead, the big and small timecode readouts, a mark added with a key or
+  the button (in Show and Program mode), Go to and the next and previous
+  mark, the jump and frame-step keys, the marks flashing as they fire, the
+  view following the playhead, and Tap and At playhead in Set BPM all take
+  the time that is heard. The readout is worked out from the same buffer
+  timing the console's timecode uses (shown only in a simulation so far, not
+  measured with a real device or console). Pausing, playing again and
+  jumping to another place move the playhead smoothly or straight to the new
+  place, and never show the old one. A first beat set by tapping along or pressing
+  At playhead in time with the music used to come out that much late.
+  (2026-10-19)
+- **The playhead no longer steps back a few milliseconds when the sound
+  hiccups.** A gap in the audio shorter than a frame of the window (about
+  16 ms) could make the timecode and playhead show up to the device's delay
+  backwards. While a song plays, the position shown now only waits for the
+  sound to catch up. A jump or a change of speed still moves it at once.
+  (2026-10-19)
+- **Songs in .m4a (AAC) files are no longer 23 to 48 ms late.** The encoder's
+  lead-in at the start of the file, which the file says to skip, was being
+  played as music, so the sound, the waveform, the timecode and Detect all
+  ran that much behind other players. The song is also that much shorter now.
+  A mark or beat grid set on an .m4a stem before this is that much late and
+  needs moving. (2026-10-19)
+- **A song no longer fades in over its first few milliseconds after Play or
+  a jump.** Every file type (MP3 and the others, not only .m4a) starts a
+  little early after a jump, so the sound starts at full level, as the
+  waveform and Detect already saw it. In 1.1.0 a jump into the middle of any
+  song faded in the same way. (2026-10-19)
+- **Changing the frame rate keeps every song's start.** Only the loaded
+  song's start was written again at the new rate. A start that did not read
+  at the new one (a drop-frame `;` at 30 or 25, say) was ignored when its
+  song loaded, so that song played from 00:00:00:00 and fired the wrong cues
+  or none. Now every song keeps its start. Where the new rate has no such
+  frame, the start moves to the nearest one there is and the status line
+  names the song. In 1.0 and 1.1.0 too. (2026-12-22)
+- **Removing a song asks first.** The × beside a song in the set list took
+  the song out at once, with its stems and marks, and Undo does not bring a
+  song back. It now asks, naming the song and saying how many stems and
+  marks go with it; a song with nothing in it still goes without asking.
+  (2026-12-22)
+- **LTC over a stem says so.** Turning LTC on, or moving it, onto a channel
+  a stem has as its own takes that channel over, and nothing said so. The
+  status line now names the stem, and Settings, Tracks says it for as long
+  as it is so. The stem is not moved: give it other channels there. In 1.0
+  and 1.1.0 too. (2026-12-22)
+- **Marks keep their times when a stem is missing.** With no stem loaded,
+  every mark in the lists showed 0:00:00, and with only a short stem loaded
+  every mark past its end showed that end, which is also the time an export
+  would have given the console. Marks now show, and export, their own times
+  whatever is loaded. In 1.1.0 too. (2026-12-22)
+
+### Known issues
+
+- **A show that is missing when Synphonos starts is started afresh, and
+  nothing says so.** If the show last open is on a USB stick or a network
+  folder that is not there, an empty show opens under the same name. Change
+  something in it, plug the stick back in, and the next save writes the
+  empty show over the real one. The real one goes into its *Backups* folder
+  first, so *Files*, *Restore* brings it back. Until then: if your set list
+  is not there at the start, close Synphonos, plug the drive in, and start
+  it again. 1.1 does the same. (noted 2026-12-25)
+- **The exports have not been tried on a real console,** only on grandMA
+  onPC. grandMA2 onPC 3.9.63: every function fires; in a new show the cues
+  are made with their names, fades and Off time; and with Synphonos's own
+  MTC through loopMIDI a song's cues fired within 15 ms of their times
+  (2026-12-20). grandMA3 onPC 2.4.2 and 2.5.1, and 1.2's export again on
+  2.4.2 (2026-12-22), with sequences on X-keys too (2026-12-25). Not from a
+  USB stick on either. (noted 2026-12-23)
+- **Synphonos 1.1 forgets 1.2's own settings when it saves them.** 1.1
+  still finds the settings 1.2 moved, but when it saves them (a second
+  after any change, and on closing) it leaves out what only 1.2 has: the
+  metronome's channels and level, the pre-roll, the MIDI in port, the
+  folder for new shows, what to do with stems added to a show in a folder
+  of its own, the *Cue list* choice, *Faders at once*, *Leave them* for
+  the shows still in the old settings folder (so the offer to move them
+  comes back), and *Keep on when Synphonos starts* for Claude (so Claude is
+  off at the next start of 1.2). Back in 1.2 these are as they were at
+  first, and pads do nothing until the port is chosen again in Settings,
+  Keys. Keys and pads for actions are kept. (noted 2026-12-18, the last
+  four 2026-12-23)
+- **Going between 1.1 and 1.2 asks for the terms each time.** Each version
+  keeps only that its own terms were accepted, so 1.1 asks after 1.2 has
+  run, and 1.2 after 1.1. Nothing else is lost. (noted 2026-12-18)
+- **A MIDI port another program holds has not been tried.** Windows usually
+  lets one program at a time open a MIDI port; Synphonos then says in the
+  status line that the port could not be opened and that another program
+  may be using it. loopMIDI lets two programs read the same port, so this
+  could not be made to happen here. (noted 2026-12-18)
+- **The cue sheet's Audacity and Resolve files have not been opened in
+  Audacity or Resolve,** and the Reaper file has not been tried in a Hog 4
+  or an Onyx. Each is written to the layout those programs use; the Reaper
+  file was read back by Reaper 7.76 itself. (noted 2026-12-18)
+- **Minimised, a loop's turn can come up to a tenth of a second late.** The
+  turn is made when the window updates, which is about every 16 ms
+  normally and ten times a second while Synphonos is minimised, so a little
+  of what follows the loop's end can be heard first. (noted 2026-12-17)
+- **A sequence brought back by Undo can share its key.** Delete a sequence
+  that has a key, give that key to something else, then Undo the delete: the
+  sequence comes back with its key, and both show it. A press does what the
+  first does (an action before a sequence, a sequence higher in the list
+  before one lower down). Record the key again on the one that should have
+  it, or clear it on the other, and it is settled. (noted 2026-12-17)
+- **Detect only follows a tempo step that holds for eight bars.** A tempo that
+  creeps (a ritardando or accelerando) is drawn as a few steps when it is
+  long enough and not at all when it is shorter, a stretch of a few bars at
+  another tempo is left out, and a switch to exactly double or half time is
+  not taken for a change. Add those by hand with *+ Change at playhead*; a
+  song whose tempo moves throughout is left as one section. (noted
+  2026-10-19)
+
+- **Detect uses about 600 MB of memory while it listens (measured on a
+  three-minute song), and about a quarter of the processor.** The window
+  stays responsive and a song playing meanwhile plays on without a break.
+  (noted 2026-10-19, the sound tried 2026-12-22)
+- **Some files play 5 to 25 ms late: an MP3 with no Xing/LAME header in front
+  of it (25 ms), an MP3 inside a WAV (23 to 25 ms), a bare .aac (21 to 23 ms),
+  .mp2 (10 to 11 ms) or .ac3/.eac3 (5 to 6 ms).** The encoder's delay is in
+  the file's audio and nothing in the file says how long it is, so it cannot
+  be taken out. The same sound in an .m4a, .mp4 or .mkv is exact. (noted
+  2026-10-19, the others 2026-12-22)
+- **Not tried with a real file:** HE-AAC (small internet-radio style .aac and
+  .m4a files) and MP1. (noted 2026-12-22)
+
 ## 1.1.0 (2026-10-12)
 
 Everything built on top of 1.0.0 since 2026-09-29.

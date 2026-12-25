@@ -1,7 +1,7 @@
 SYNPHONOS
 Licence, terms of use and privacy notice
 
-Version 1.1, 12 October 2026
+Version 1.2, 25 December 2026
 Copyright (c) 2026 the author of Synphonos. All rights reserved.
 
 
@@ -12,7 +12,9 @@ unchanged program on to whoever you want. It makes no network connections
 and collects nothing about you or about your show. It comes with no
 warranty beyond what the law insists on: it is a tool for live work, and
 deciding whether to trust it with a show, testing it first, and having a
-fallback if it stops, are yours to do. Donations are gifts, not purchases.
+fallback if it stops, are yours to do. If you choose to let an AI assistant
+work with it, checking that work is yours to do too, and what the assistant
+reads goes to whoever makes it. Donations are gifts, not purchases.
 
 This summary is here to be read. The sections below are the agreement.
 
@@ -182,18 +184,47 @@ alters or conditions any right you have in the source code of components
 used under the Mozilla Public License 2.0.
 
 
-## 9. Changes, and ending this licence
+## 9. AI assistants you let in
+
+Synphonos can let an AI assistant, such as Anthropic's Claude, read the
+show you have open and, if you tick it, change the show or play it. This is
+optional. It is off until you switch it on, and off again each time
+Synphonos starts unless you tick that it should stay on.
+
+The assistant is not part of Synphonos. It is somebody else's product: you
+get it from them and use it under their terms, and we do not supply it,
+choose it or control what it does. We make no promise about it, and no
+company that makes one has any part in Synphonos.
+
+AI assistants make mistakes, and can be misled by things they read. If you
+let one in:
+
+- what it does to your show through Synphonos counts as done by you;
+- check all of its work yourself before the show is rehearsed, exported or
+  run;
+- do not leave it switched on while a show is running, and if you have
+  ticked that it stays on, switch it off before one;
+- do not let it play while equipment that follows Synphonos could hurt
+  somebody or be damaged.
+
+The limits Synphonos puts on an assistant, the backup it keeps and the undo
+are there to help you. They are not a promise that nothing can go wrong.
+Sections 3, 4, 5 and 6 apply to what an assistant does as they apply to
+everything else.
+
+
+## 10. Changes, and ending this licence
 
 We may publish these terms in a changed form with a later version of
 Synphonos. A change never applies backwards: the version of this document
 that came with your copy is the one that governs your use of that copy.
 
 This licence ends automatically if you break section 2. You may end it at
-any time by deleting the program. Sections 3, 4, 5, 6 and 10 carry on
+any time by deleting the program. Sections 3, 4, 5, 6, 9 and 11 carry on
 after it ends.
 
 
-## 10. Law
+## 11. Law
 
 This agreement, and any dispute arising out of it or out of your use of
 Synphonos, is governed by the law of the State of Victoria, Australia, and
@@ -215,13 +246,25 @@ is nowhere near. It is written anyway, because you should be able to know
 what a program does with your information before you run it.
 
 
-## 11. The short answer
+## 12. The short answer
 
 Synphonos does not collect anything, does not send anything anywhere, and
 does not connect to the internet. There is no account, no sign-in, no
 registration, no licence check, no update check, no analytics, no
 telemetry, no crash reporting service and no advertising. Nothing you load
-into it, and nothing about your show, leaves your machine.
+into it, and nothing about your show, leaves your machine, unless you let
+an AI assistant in.
+
+If you do (Settings, General), Synphonos hands it, on this machine, what it
+asks for about the show that is open: the names of the show, its songs,
+sequences, marks and audio files, the cues with their times, commands and
+notes, the tempo, and how loud each file is from moment to moment. It is
+not given the audio itself, where your files are kept, or any other file.
+The assistant will normally send what it is given over the internet to the
+company that makes it, whose own privacy policy then applies. Synphonos
+itself still connects to nothing. It is off until you switch it on (and
+off again at each start unless you tick that it stays on), and the window
+says so for as long as it is on.
 
 The only outbound thing Synphonos ever does is ask Windows to open a web
 page in your browser, and only when you click one of the links in the
@@ -236,45 +279,89 @@ a show file from somewhere else cannot point it at a computer of its own
 choosing.
 
 
-## 12. What Synphonos writes on your own machine
+## 13. What Synphonos writes on your own machine
 
 These files stay where you put them. We never see them.
 
 - settings.toml, in your user profile's application data folder, under
-  tcgen, unless you move it (the Files window). It holds your audio device
-  and MIDI port names, your key assignments, the colours you chose, the
-  show last open and the shows opened lately, where exports were last
-  written, where the window was, and the playhead position. If you move
-  it, a one-line file, settings-folder.txt, stays behind in the
-  application data folder to say where it went.
+  Synphonos, unless you move it (the Files window). Up to version 1.1 it
+  was under tcgen there, and version 1.2 moves it once. It holds your
+  audio device and MIDI port names, your key assignments, the colours you
+  chose, the show last open and the shows opened lately, where new shows
+  go and whether stems are copied into them, where exports were last
+  written, where the window was, and the playhead position. If you tick
+  "Keep on when Synphonos starts" for an AI assistant (section 9), it also
+  holds that, what you let it do, and a number standing for your Windows
+  account, so that it counts for you and nobody else. When it is
+  moved, a one-line file, settings-folder.txt, stays behind in the folder
+  it left (under Synphonos, or under tcgen when version 1.2 moves it) to
+  say where it went, so an earlier version still finds it.
 - Show files, with the extension .synshow, wherever you save them, and for
-  a moment while one is being saved a .synshow.tmp file beside it. They
+  a moment while one is being saved a .synshow.tmp file beside it. New
+  shows go in Synphonos\Shows in your Documents folder, each in a folder
+  of its own, unless you choose another folder in the Files window. They
   hold your set list, the paths of your audio files, the start offsets,
   the marks, each song's tempo, the sequences and their cues with any
   times, commands and notes you gave them, and what was last exported to a
   console and when. If a show cannot be read, work goes to a
   .synshow.recovered file beside it and the show is left alone.
+- Backups of a show, in a Backups folder beside it, named after the show
+  with the date and time. Before a save writes over a show, the show as it
+  was is kept there, at most one a minute; the newest ten of each show are
+  kept and older ones removed. Each is a show file like any other.
+- Audio copied into a show's folder, in an Audio folder beside the show,
+  only when you choose to copy the stems you add into it (the Files window,
+  or the question asked when you add them). The files you added are left
+  where they were.
 - Export files, written only when you press Export, where you tell it:
   grandMA onPC's own folder on this machine, a USB stick, or a folder you
   choose. They hold the names of the show, the song, its sequences and its
   cues, the cues' times, and any cue commands you chose to write.
-- crash.log, beside settings.toml, written only if the program falls over.
-  It holds the time, the version, the reason and where in the program it
-  happened.
+- Export show, written only when you press it, where you tell it: a
+  folder named after the show, with a copy of the show and of every audio
+  file its songs play.
+- Cue sheets, written only when you press Save in the Cue sheet window,
+  where you tell it: a spreadsheet, Reaper, Audacity or Resolve file with
+  the names of the show, its songs, sequences and cues, and the cues'
+  times and notes. Copy in that window puts the same rows on the
+  clipboard instead.
+- crash.log, in a Logs folder beside settings.toml, written only if the
+  program falls over, or something in it does and it carries on (the
+  graphics, or the reading of a damaged file).
+  It holds the time, the version, the reason, where in the program it
+  happened, and the addresses and build number that let us find that place
+  in our own copy of the program. Your account name is taken out of it.
+- activity.log, in the same Logs folder: a running record of what the
+  program did and said, with the time: the messages in its status line,
+  the audio device and MIDI port it opened, the graphics adapter it draws
+  with, the shows and songs it opened, saved and exported (a show
+  saves itself after every change; that is noted once a minute), and what
+  an AI assistant you let in asked for and whether it was done. It keeps
+  about the last 512 KB and drops older lines. Your account name is taken
+  out of the paths in it.
+- A report, written only when you press Save report in the About window,
+  where you tell it: one text file holding the diagnostics (the version,
+  your Windows version, graphics adapter, audio device and MIDI port), the
+  activity log and the crash log, for you to read and, if you choose, send.
 
 Be aware that these files contain file paths, and that a Windows file path
 usually contains your account name, and may contain a client's or a
-production's name. That matters only if you choose to send one on.
+production's name. The logs and the report have your account name taken
+out, but the names of your shows, songs and files stay in them, and so do
+the names of your audio device and MIDI port, which Windows may have named
+after you (a Bluetooth headset, say). That matters only if you choose to
+send one on.
 
 
-## 13. If you send us something
+## 14. If you send us something
 
 Nothing reaches us unless you send it. If you do choose to send us a
 report of a problem, whatever you put in it is what we hold: your message,
-whatever address you sent it from, and any crash log, show file, settings
-file or diagnostics you attached. We use it only to work out what went
-wrong, and we delete it once we are done with it. Take a look at what you
-are attaching first, and take out anything you would rather not send.
+whatever address you sent it from, and any report, activity log, crash
+log, show file, settings file or diagnostics you attached. We use it only
+to work out what went wrong, and we delete it once we are done with it.
+Take a look at what you are attaching first, and take out anything you
+would rather not send.
 
 If you donate, the donation is handled by the donation service, who are
 their own data controller and have their own privacy policy. We see
